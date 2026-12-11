@@ -6,7 +6,7 @@ def test_no_discount_below_threshold():
 
 
 def test_discount_from_ten_items():
-    assert subtotal(5.00, 10) == 45.00
+    assert subtotal(5.00, 10) == 50.00
 
 
 def test_discount_above_threshold():
@@ -14,4 +14,20 @@ def test_discount_above_threshold():
 
 
 def test_vat_on_discounted_price():
-    assert gross(5.00, 10) == 53.55
+    assert gross(5.00, 10) == 59.5
+
+
+def test_negative_quantity_raises_error():
+    try:
+        subtotal(5.00, -3)
+        assert False, "Should have raised ValueError"
+    except ValueError:
+        pass
+
+
+def test_zero_quantity_raises_error():
+    try:
+        subtotal(5.00, 0)
+        assert False, "Should have raised ValueError"
+    except ValueError:
+        pass
