@@ -8,7 +8,7 @@ VAT_RATE = 0.19
 def subtotal(unit_price: float, quantity: int) -> float:
     """Net price for `quantity` items, with the bulk discount from 10 items on."""
     total = unit_price * quantity
-    if quantity > BULK_THRESHOLD:
+    if quantity >= BULK_THRESHOLD:
         total *= 1 - BULK_DISCOUNT
     return round(total, 2)
 
